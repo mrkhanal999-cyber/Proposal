@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Valentine's Questions for Jenisha</title>
+    <style>
+        body {
+            font-family: 'Arial', sans-serif;
+            background: linear-gradient(to bottom, #ff69b4, #ffb6c1);
+            color: white;
+            text-align: center;
+            padding: 50px;
+            margin: 0;
+        }
+        h1 {
+            font-size: 3em;
+            margin-bottom: 20px;
+        }
+        p {
+            font-size: 1.5em;
+            margin-bottom: 30px;
+        }
+        .heart {
+            font-size: 5em;
+            color: red;
+            animation: pulse 1s infinite;
+        }
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+            100% { transform: scale(1); }
+        }
+        button {
+            background-color: #ff1493;
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            font-size: 1.2em;
+            cursor: pointer;
+            border-radius: 10px;
+            margin: 10px;
+        }
+        button:hover {
+            background-color: #ff69b4;
+        }
+        input, textarea {
+            padding: 10px;
+            font-size: 1.2em;
+            margin: 10px;
+            border-radius: 5px;
+            border: none;
+        }
+        #question-container {
+            display: none;
+        }
+        #end-message {
+            display: none;
+        }
+    </style>
+</head>
+<body>
+    <h1>Jenisha, My Love</h1>
+    <p>Happy Valentine's Day! Let's answer some questions to celebrate our love.</p>
+    <button id="start-btn" onclick="startQuiz()">Start</button>
+
+    <div id="question-container">
+        <p id="question"></p>
+        <div id="answer-area"></div>
+        <button onclick="nextQuestion()">Next</button>
+    </div>
+
+    <div id="end-message">
+        <div class="heart">❤️</div>
+        <p>Thank you for answering, my love!</p>
+        <p id="love-lines"></p>
+        <p>Forever yours!</p>
+    </div>
+
+    <script>
+        const questions = [
+            "1. Do you remember when we met first?",
+            "2. Do you think I'm the right person for you?",
+            "3. What is the most attractive thing in me that made you fall in love with me? (Answer in your own words)",
+            "4. How much will you rate me out of 10 according to my quality and my behaviour?",
+            "5. Will you be my Valentine Forever?"
+        ];
+
+        let currentQuestion = 0;
+
+        function startQuiz() {
+            document.getElementById('start-btn').style.display = 'none';
+            document.getElementById('question-container').style.display = 'block';
+            showQuestion();
+        }
+
+        function showQuestion() {
+            if (currentQuestion < questions.length) {
+                document.getElementById('question').textContent = questions[currentQuestion];
+                const answerArea = document.getElementById('answer-area');
+                answerArea.innerHTML = ''; // Clear previous
+
+                if (currentQuestion === 0 || currentQuestion === 1 || currentQuestion === 4) {
+                    // Yes/No questions
+                    answerArea.innerHTML = '<button onclick="recordAnswer(\'Yes\')">Yes</button><button onclick="recordAnswer(\'No\')">No</button>';
+                } else if (currentQuestion === 2) {
+                    // Text input for own words
+                    answerArea.innerHTML = '<textarea id="text-answer" rows="4" cols="50" placeholder="Type your answer here..."></textarea>';
+                } else if (currentQuestion === 3) {
+                    // Rating out of 10
+                    answerArea.innerHTML = '<input type="range" id="rating" min="1" max="10" value="10"><span id="rating-value">10</span>/10';
+                    document.getElementById('rating').addEventListener('input', function() {
+                        document.getElementById('rating-value').textContent = this.value;
+                    });
+                }
+            } else {
+                document.getElementById('question-container').style.display = 'none';
+                document.getElementById('end-message').style.display = 'block';
+                generateLoveLines();
+            }
+        }
+
+        function recordAnswer(answer) {
+            // You can store answers if needed, but for now, just proceed
+            console.log('Answer:', answer);
+        }
+
+        function nextQuestion() {
+            if (currentQuestion === 2) {
+                const textAnswer = document.getElementById('text-answer').value;
+                recordAnswer(textAnswer);
+            } else if (currentQuestion === 3) {
+                const rating = document.getElementById('rating').value;
+                recordAnswer(rating);
+            }
+            currentQuestion++;
+            showQuestion();
+        }
+
+        function generateLoveLines() {
+            let lines = '';
+            for (let i = 0; i < 1000; i++) {
+                lines += 'I love you! ';
+            }
+            document.getElementById('love-lines').textContent = lines;
+        }
+    </script>
+</body>
+</html>
